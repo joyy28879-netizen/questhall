@@ -64,11 +64,12 @@ echo "[4/4] Deploying ${PKG_PATH} to ${CHAIN_ID} (${RPC_URL})..."
 "${GNOKEY_BIN}" maketx addpkg \
   -pkgpath "${PKG_PATH}" \
   -pkgdir "${REALM_DIR}" \
-  -deposit "10000000ugnot" \
+  -max-deposit "100000000ugnot" \
   -gas-fee "1000000ugnot" \
   -gas-wanted "10000000" \
   -chainid "${CHAIN_ID}" \
   -remote "${RPC_URL}" \
+  -broadcast=true \
   "${GNO_KEY}"
 
 echo "Deployment complete! Live render URL:"

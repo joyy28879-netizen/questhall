@@ -5,6 +5,25 @@
 
 ---
 
+## Live Onyx Testnet Deployment (`onyx-1`)
+
+- **Live `gnoweb` URL**: https://onyx.testnets.gno.land/r/nym-questhall001/questhall
+- **Realm Package Path**: `gno.land/r/nym-questhall001/questhall`
+- **Realm Escrow Address**: `g16dhvgjjrssh9c8cg7d52zpp9wk6qmh6x45fls3`
+- **Deployer Address**: `g1t0w4nju8z0lpcxqxvclcd69va589qa5c5cnxz0` (`@nym-questhall001`)
+- **Live Active Escrow**: `20 GNOT` across 2 seeded quests (`#1: 15 GNOT, 2 funders` + `#2: 5 GNOT, 1 funder`)
+- **Unit Tests (`gno v1.8.0`)**: **8 / 8 PASS** (`gno test -v .`, `0.75s`)
+
+| Step | Action | Block Height | Transaction Hash (`onyx-1`) |
+| :---: | :--- | :---: | :--- |
+| 1 | Register `@nym-questhall001` (`r/sys/namereg/v0`) | `1572948` | `3j98prHtUwPN+LUrrn020H46sVZKAfG7mX4ppJq6IQY=` |
+| 2 | Deploy `gno.land/r/nym-questhall001/questhall` | `1572950` | `3tE9/N1QfH96KrYUysTrac56bNC8IewRMpmigqNVPQE=` |
+| 3 | `CreateQuest` #1 (`10 GNOT`) | `1572964` | `8pDV75aFTudFyQ0YI9Ez7APMYVKkHI0V9j68EtjE+EI=` |
+| 4 | `CreateQuest` #2 (`5 GNOT`) | `1572966` | `dnFZSBOA3RS2lQvHERKsglLNyg99gQmI3BKb3IsSZC8=` |
+| 5 | `TopUpQuest` #1 (`+5 GNOT` crowdfunding -> `15 GNOT`) | `1572967` | `565lFRHKbkh5c7FchIGYDWZcNBCMRX/bv+SNF/+kCVE=` |
+
+---
+
 ## Overview
 
 **QuestHall** is a non-custodial, on-chain micro-bounty and milestone escrow Realm for Gno.land (**Onyx Testnet / `onyx-1`**). Sponsors lock `ugnot` directly inside the Realm treasury (`BankerTypeOriginSend`), community backers can crowdfund additional rewards onto any active quest (`TopUpQuest`), builders claim tasks with single-claimant anti-sniping protection and submit deliverable proofs, and funds are released atomically via `BankerTypeRealmSend` under strict Checks-Effects-Interactions (CEI) ordering.
