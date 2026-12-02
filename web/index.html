@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuestHall — On-Chain Tavern Micro-Bounty & Escrow Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="crest">⚔️</span>
+      <div>
+        <h1>QuestHall</h1>
+        <p class="subtitle">Trustless Micro-Bounty, Crowdfunded Top-Up &amp; Escrow Realm on Gno.land (Onyx Testnet)</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="mode-pill" id="modeBadge">Local Sandbox Mode</div>
+      <button id="connectAdenaBtn" class="btn secondary">Connect Adena Wallet</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Total Quests</span>
+        <strong id="statTotalQuests">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active Escrow</span>
+        <strong id="statEscrowGnot">0 GNOT</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Paid to Hunters</span>
+        <strong id="statPaidGnot">0 GNOT</strong>
+      </div>
+      <div class="stat-card rpc-box">
+        <span class="stat-label">Onyx Testnet (`onyx-1`) RPC &amp; Realm Path</span>
+        <div class="rpc-inputs">
+          <input id="rpcInput" type="text" value="https://rpc.onyx.testnets.gno.land:443" />
+          <input id="realmInput" type="text" value="gno.land/r/nym-questhall001/questhall" />
+          <button id="syncRpcBtn" class="btn small">Sync Live On-Chain</button>
+          <button id="renderRpcBtn" class="btn small">Query gnoweb Render</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel form-panel">
+        <h2>📜 Post Funded Quest</h2>
+        <p class="muted">Escrow locks attached <code>ugnot</code> inside the Realm until you approve proof or reclaim after expiry.</p>
+        <form id="createQuestForm">
+          <label>Quest Title
+            <input id="qTitle" type="text" maxlength="100" required placeholder="e.g. Build Onyx Block Explorer Widget" />
+          </label>
+          <label>Category
+            <select id="qCategory">
+              <option value="DevTool">DevTool</option>
+              <option value="Frontend">Frontend</option>
+              <option value="SmartContract">SmartContract</option>
+              <option value="Docs">Docs &amp; Guides</option>
+              <option value="Design">Design</option>
+            </select>
+          </label>
+          <label>Reward (GNOT, min 1)
+            <input id="qReward" type="number" min="1" step="0.5" value="25" required />
+          </label>
+          <label>Deadline (Hours)
+            <input id="qDuration" type="number" min="1" max="2160" value="72" required />
+          </label>
+          <label>Acceptance Criteria
+            <textarea id="qSummary" rows="3" maxlength="500" required placeholder="Exact deliverables, test cases, and repo requirements..."></textarea>
+          </label>
+          <button type="submit" class="btn primary full">Lock Escrow &amp; Post Quest</button>
+        </form>
+
+        <div class="wallet-switcher">
+          <label>Active Demo Actor (Sandbox Testing)
+            <select id="actorSelect">
+              <option value="g1sponsor8x9k...tavern">Sponsor (g1sponsor8x9k...tavern)</option>
+              <option value="g1hunter4m2p...guild">Hunter A (g1hunter4m2p...guild)</option>
+              <option value="g1hunter9z7q...craft">Hunter B (g1hunter9z7q...craft)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="board-header">
+          <h2>🛡️ Tavern Quest Board</h2>
+          <div class="filters">
+            <button class="filter-btn active" data-status="ALL">All</button>
+            <button class="filter-btn" data-status="OPEN">Open</button>
+            <button class="filter-btn" data-status="CLAIMED">Claimed</button>
+            <button class="filter-btn" data-status="SUBMITTED">Submitted</button>
+            <button class="filter-btn" data-status="COMPLETED">Completed</button>
+          </div>
+        </div>
+        <div id="questList" class="quest-list"></div>
+      </section>
+    </div>
+
+    <section class="panel log-panel">
+      <h2>⛓️ Live Realm Events, CLI Commands &amp; RPC Output</h2>
+      <pre id="eventLog" class="event-log">Initialized QuestHall. Use Sandbox actions, "Sync Live On-Chain" against onyx-1, or connect Adena Wallet.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
